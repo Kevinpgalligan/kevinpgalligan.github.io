@@ -239,7 +239,7 @@
 <p>Note that packages don't have any notion of variables or functions, only symbols. That's why they're sometimes described as a "bag of symbols".</p>
 <p>Once a package has been created inside a running Lisp process, it's visible everywhere. If there's a package called <code>scooby</code>, and it exports the symbol <code>doo</code>, then that symbol can be referenced anywhere via <code>scooby:doo</code>, with no restrictions.</p>
 <h2 id="how-do-symbols-get-added-to-a-package">How do symbols get added to a package?</h2>
-<p>When the Lisp Reader inhales some Lisp code, it has to map each symbol name to a symbol data structure. It does this by "interning" each name into the currently active package, which is designated by a global variable called <a href="https://www.lispworks.com/documentation/HyperSpec/Body/v_pkg.htm#STpackageST">*package*</a>. <code>(intern "HI")</code> returns the existing symbol called "hi" if it already exists in <code>*package*</code>; otherwise, it adds a new symbol named "hi" to <code>*package*</code> and returns it. This behaviour ensures that each occurrence of a symbol name will map to the same symbol data structure.</p>
+<p>When the Lisp Reader inhales some Lisp code, it has to map each symbol name to a symbol data structure. It does this by "interning" each name into the currently active package, which is designated by a global variable called <a href="https://www.lispworks.com/documentation/HyperSpec/Body/v_pkg.htm#STpackageST">*package*</a>. <code>(intern "hi")</code> returns the existing symbol called "hi" if it already exists in <code>*package*</code>; otherwise, it adds a new symbol named "hi" to <code>*package*</code> and returns it. This behaviour ensures that each occurrence of a symbol name will map to the same symbol data structure.</p>
 <div class="codehilite"><pre><span></span><code><span class="nv">CL-USER&gt;</span> <span class="p">(</span><span class="nb">intern</span> <span class="s">&quot;hi&quot;</span><span class="p">)</span>
 <span class="nv">|hi|</span>   <span class="c1">; note: intern doesn&#39;t capitalise names</span>
 
@@ -456,7 +456,7 @@ Used by list: [nothing here]
 </code></pre></div>
 
 <p>...it behaves as we'd expect. If we'd instead implemented <code>favourite</code> using the comparison <code>(eq beatle 'john)</code>, then <code>(beatles:favourite 'john)</code> and <code>(beatles:favourite 'ringo)</code> would, perhaps surprisingly, <em>both</em> print "wrong", because the <code>john</code> symbol we'd be interning into the STONES package would be different to the <code>john</code> symbol in the BEATLES package.</p>
-<p>In an act of unashamed plagiarism, here's a lazy quote of more usage advice from the spec that I thought was interesting:</p>
+<p>In an act of unashamed copying, here's a quote of yet more usage advice from the spec that I thought was interesting:</p>
 <blockquote>
 <p>It is generally best to confine the use of keywords to situations in which there are a finitely enumerable set of names to be selected between. For example, if there were two states of a light switch, they might be called :on and :off. </p>
 <p>In situations where the set of names is not finitely enumerable (i.e., where name conflicts might arise) it is frequently best to use symbols in some package other than KEYWORD so that conflicts will be naturally avoided. For example, it is generally not wise for a program to use a keyword as a property indicator, since if there were ever another program that did the same thing, each would clobber the other's data. </p>
@@ -540,10 +540,10 @@ Used by list: [nothing here]
 </code></pre></div>
 
 <p>In your REPL, the currently active package is CL-USER. So when you compile the <code>bar</code> function, why does it get added to the FOO package rather than CL-USER?</p>
-<p>This is an implementation detail of SLIME more than anything, but I remember being confused by it, so let's indulge ourselves with this brief tangent. First, let's see which Elisp function the <code>C-c C-c</code> shortcut is bound to. Entering the help command for keyboard shortcuts, <code>C-h k</code>, and then <code>C-c C-c</code>, we're told that this shortcut is bound to the function <code>slime-compile-defun</code>.</p>
+<p>This is an implementation detail of SLIME more than anything, but I remember being confused by it, so let's indulge ourselves with a final tangent. First, let's see which Elisp function the <code>C-c C-c</code> shortcut is bound to. Entering the help command for keyboard shortcuts, <code>C-h k</code>, and then <code>C-c C-c</code>, we're told that this shortcut is bound to the function <code>slime-compile-defun</code>.</p>
 <p>This function is defined in <code>slime.el</code>. Following the link there and searching for "in-package", we find the following comment:</p>
 <blockquote>
-<p>We have the concept of the "current Lisp package". RPC requests always say what package the user is making them from and the Lisp side binds that package to *BUFFER-PACKAGE* to use as it sees fit. The current package is defined as the buffer-local value of 'slime-buffer-package' if set, and otherwise the package named by the nearest IN-PACKAGE as found by text search (cl-first backwards, then forwards).</p>
+<p>We have the concept of the "current Lisp package". RPC requests always say what package the user is making them from and the Lisp side binds that package to *BUFFER-PACKAGE* to use as it sees fit. The current package is defined as the buffer-local value of 'slime-buffer-package' if set, and otherwise the package named by the nearest IN-PACKAGE as found by text search (first backwards, then forwards).</p>
 </blockquote>
 <p>And there's our answer: unless <code>slime-buffer-package</code> is set, SLIME first searches backwards and then forwards for the nearest IN-PACKAGE form. Not mentioned is that if no IN-PACKAGE form is found, then the code is compiled in the currently active package, whether that's CL-USER or something else.</p>
 <p>For curiosity's sake, here's the Elisp function used to search for IN-PACKAGE.</p>
