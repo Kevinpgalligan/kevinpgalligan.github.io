@@ -153,7 +153,7 @@
 <p>Each symbol also has an associated <a href="https://www.lispworks.com/documentation/HyperSpec/Body/26_glo_p.htm#property_list">property list</a>, accessed with <code>symbol-plist</code>, but that doesn't rear its head very often. There's also <code>symbol-package</code>, which we'll discuss later.</p>
 <h2 id="why-is-the-symbol-name-in-all-caps">Why is the symbol name in all-caps?</h2>
 <p>Good catch: we entered the symbol <code>'x</code>, but the printed symbol name was <code>"X"</code>. By default, all symbol names are converted to upper case by the so-called Lisp Reader. This can be controlled with a parameter called <a href="https://www.lispworks.com/documentation/HyperSpec/Body/23_ab.htm">readtable-case</a>, which, if you really want to preserve your precious little capitalisation, can be set to <code>:preserve</code>.</p>
-<p>Honestly, I think this is one of the language's biggest warts. Under the default behaviour, if you're trying to implement a formula that contains - <em>gasp</em> - both <code>n</code> AND <code>N</code>, you're reduced to mutating one of the names, as if you were a wretched internet user trying to meet password requirements by going from "password" to "Password1!". I'm not sure why this behaviour was chosen as the default, but usually such things can be blamed on the ANSI standard having to maintain backward compatibility with pre-existing Lisp dialects.</p>
+<p>Honestly, I think this is one of the language's biggest warts. Under the default behaviour, if you're trying to implement a formula that contains - <em>gasp</em> - both <code>n</code> AND <code>N</code>, you're reduced to mutating one of the names, as if you were trying to circumvent archaic password requirements by going from "password" to "Password1!". I'm not sure why this behaviour was chosen as the default, but usually such things can be blamed on the ANSI standard having to maintain backward compatibility with pre-existing Lisp dialects.</p>
 <p>That said, there's a way to preserve case in symbol names regardless of <code>readtable-case</code>. Wrap the name in <code>|</code>s, like <code>'|x|</code>.</p>
 <div class="codehilite"><pre><span></span><code><span class="nv">&gt;&gt;&gt;</span> <span class="p">(</span><span class="nb">symbol-name</span> <span class="ss">&#39;|hi|</span><span class="p">)</span>
 <span class="s">&quot;hi&quot;</span>
@@ -219,14 +219,14 @@
 <span class="mi">1</span>
 </code></pre></div>
 
-<p>(The exact details around variables, bindings, lexical scope, dynamic scope, etc. are beyond the scope of this article).</p>
+<p>(The exact details around variables, bindings, lexical scope, dynamic scope, etc. will not be covered by this article).</p>
 <p>"Wow," you might be thinking, "Doesn't this make it easy to accidentally mutate a global variable?". Well, yes. That's why, similar to most other programming languages, Common Lisp has a naming convention for global variables. They're given "earmuffs", so that <code>x</code> becomes <code>*x*</code>.</p>
 <h2 id="did-you-say-naming-conventions">Did you say naming conventions?</h2>
 <p>Yes, the Common Lisp community has adopted a number of <a href="https://www.cliki.net/Naming+conventions">naming conventions</a>. Some that I'll highlight here:</p>
 <ul>
 <li><code>*x*</code> is a global variable.</li>
 <li><code>+x+</code> is a constant.</li>
-<li><code>funcp</code> or <code>func-p</code> is a <em>predicate</em> function, i.e. it returns a truthy or falsey value. I much prefer the Scheme convention, <code>func?</code>.</li>
+<li><code>funcp</code> or <code>func-p</code> is a <em>predicate</em> function, i.e. it returns a truthy or falsey value. Personally, I prefer the Scheme convention, <code>func?</code>.</li>
 <li>Check out that cliki page for more!</li>
 </ul>
 <h2 id="what-is-a-package">What is a package?</h2>
